@@ -27,10 +27,11 @@ facts:
       - mapquilt#18 범위 밖(전면광고)
 
   - id: stores
-    fact: iPhone과 안드로이드 앱이고, App Store와 Google Play에서 받을 수 있다.
+    fact: iPhone·iPad와 안드로이드 앱이고, App Store와 Google Play에서 받을 수 있다.
     source:
       - App Store 조회 API(2026-11-09, 버전 26.45.0)
       - Google Play 앱 페이지(2026-11-14, 응답 200)
+      - iPad는 26.48.0부터(mapquilt#113 `supportsTablet`, App Store 조회 API 2026-11-29 버전 26.48.0)
 
   - id: korea-only
     fact: 한국어 앱이고 대한민국에서만 배포한다. 지도는 한국만 다룬다.
@@ -129,13 +130,21 @@ facts:
       - 2026-11-20 App Store·Google Play 모두 26.47.0
 
   - id: paint
-    fact: 빈 지역은 사진 대신 정해 둔 색 6가지 가운데 하나로 칠해 둘 수 있다. 빈 지역 시트의 [색 칠하기]를 누르고 색을 누르면 바로 칠해지고, [색 바꾸기]로 바꾸거나 [색 지우기]로 지운다. 색이 무슨 뜻인지(갈 곳, 사진 없이 다녀온 곳 등)는 사용자가 정한다. 칠한 지역도 빈 지역이라 진행률에 세지 않고, 사진을 넣으면 색은 사라진다. 지도와 지도 목록의 작은 지도에는 색이 보이고, 공유 이미지에는 보이지 않는다. 안드로이드는 26.47.1부터 들어갔고, iPhone은 아직이다(2026-11-21).
+    fact: 빈 지역은 사진 대신 정해 둔 색 6가지 가운데 하나로 칠해 둘 수 있다. 빈 지역 시트의 [색 칠하기]를 누르고 색을 누르면 바로 칠해지고, [색 바꾸기]로 바꾸거나 [색 지우기]로 지운다. 색이 무슨 뜻인지(갈 곳, 사진 없이 다녀온 곳 등)는 사용자가 정한다. 칠한 지역도 빈 지역이라 진행률에 세지 않고, 사진을 넣으면 색은 사라진다. 지도와 지도 목록의 작은 지도에는 색이 보이고, 공유 이미지에는 보이지 않는다. 안드로이드는 26.47.1부터 들어갔고, 26.48.0(2026-11-28)부터는 두 스토어 모두 된다.
     source:
       - mapquilt#104 정할 것 1·2·3·5·7
       - mapquilt:GLOSSARY.md 칠한 빈 지역
       - mapquilt:src/features/quilt-map/RegionSheet.tsx [색 칠하기]·[색 바꾸기]·[색 지우기]
       - mapquilt:src/core/map-drawing/draw.ts PAINT_FILLS 6색
-      - 2026-11-21 Google Play 26.47.1, App Store 26.47.0(iPhone이 나가면 이 사실의 마지막 문장을 고친다)
+      - 2026-11-21 Google Play 26.47.1, App Store 26.47.0
+      - 2026-11-29 App Store·Google Play 모두 26.48.0
+
+  - id: big-screens
+    fact: 26.48.0부터 iPad와 안드로이드 태블릿, 폴더블 폰에서도 화면 크기에 맞춰 보인다. 태블릿이나 폴더블 폰의 펼친 안쪽 화면처럼 큰 화면은 가로·세로 모두 되고, 휴대폰 크기 화면은 세로만 된다. 화면을 돌리거나, 접고 펴거나, 화면을 나눠도 지도와 시트가 새 크기에 맞춰진다. 큰 화면에서는 지역 시트가 아래 가운데 카드로 뜨고, 지도 목록과 설정은 가운데 한 줄로 보인다. 태블릿용 앱을 따로 받지 않고 같은 앱이다.
+    source:
+      - mapquilt#109 정한 것 1·3·4
+      - mapquilt#111·#112·#113
+      - App Store 26.48.0 새로운 기능 "태블릿과 폴더블 화면에 맞춰 보입니다"(2026-11-29 조회), Google Play 26.48.0(2026-11-28)
 
   - id: progress
     fact: 지도 위에 "23 / 167"처럼 채운 지역 수가 늘 보인다. 진행률을 누르면 시·도별 진행률과 채운 지역·빈 지역 목록을 보고, 목록에서 지역 이름을 누르면 지도에서 그 지역을 바로 연다.
@@ -156,9 +165,10 @@ facts:
       - mapquilt:docs/store-listing.md §2.3 진행률
 
   - id: share-image
-    fact: 지도 이름과 진행률, 채운 지도를 담은 세로 9:16(1080×1920) 이미지 한 장을 만든다. [사진첩에 저장]하거나 [공유하기]로 메신저·SNS에 보낸다. 조각이 하나도 없어도 만들 수 있고, 다 채우면 "167 / 167 지역 · 완성"이 적힌다.
+    fact: 지도 이름과 진행률, 채운 지도를 담은 세로 9:16(1080×1920) 이미지 한 장을 만든다. [사진첩에 저장]하거나 [공유하기]로 메신저·SNS에 보낸다. 조각이 하나도 없어도 만들 수 있고, 다 채우면 "167 / 167 지역 · 완성"이 적힌다. 26.48.0부터 이미지 아래쪽 '조각지도' 밑에 소개 페이지 주소(tentmakerapps.com/mapquilt)가 적힌다.
     source:
       - mapquilt:docs/store-listing.md §2.3 공유 이미지
+      - mapquilt#116, mapquilt:src/features/share-image/shareText.ts SITE_ADDRESS
       - mapquilt:src/features/share-image/renderShareImage.ts WIDTH·HEIGHT
       - mapquilt:src/features/share-image/shareText.ts
       - mapquilt#18 이야기 45·48
