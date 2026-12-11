@@ -26,11 +26,11 @@
     <link rel="preload" as="image" href="img/01.webp" />
     <style>
       :root {
-        --navy: #1e3a5f;
-        --teal: #2a9d8f;
-        --ink: #1f7a6f;
-        --muted: #55667a;
-        --mist: #e6f2f0;
+        /* 앱 토큰(right-to-know src/core/ui/tokens.js, 코코아·크림·꿀빛 — 2026-12 B-09) */
+        --text: #2d2622;
+        --ink: #6e4630;
+        --muted: #685c52;
+        --mist: #fcf0db;
       }
       * {
         box-sizing: border-box;
@@ -39,7 +39,7 @@
         margin: 0;
         font-family:
           -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-        color: var(--navy);
+        color: var(--text);
         line-height: 1.6;
         word-break: keep-all;
         background: #fff;
@@ -93,9 +93,9 @@
         text-decoration: none;
       }
 
-      /* 첫 화면: 옅은 틸 빛 */
+      /* 첫 화면: 옅은 꿀빛 */
       .top {
-        background: radial-gradient(60% 70% at 65% 45%, #d3ebe7 0%, #ecf6f4 45%, #fff 85%);
+        background: radial-gradient(60% 70% at 65% 45%, #ffedc4 0%, #fffaf1 45%, #fff 85%);
       }
       .hero {
         display: flex;
@@ -131,7 +131,7 @@
         padding: 4px 12px;
         border-radius: 999px;
         background: #fff;
-        border: 1px solid #c9e2de;
+        border: 1px solid #f6ddb1;
       }
       .perks li::before {
         content: "✓ ";
@@ -163,7 +163,7 @@
         background: #f4f6f8;
         box-shadow:
           0 0 0 1px #d9dee3,
-          0 30px 60px rgb(30 58 95 / 0.18);
+          0 30px 60px rgb(110 70 48 / 0.18);
       }
       .phone img {
         display: block;
@@ -306,7 +306,7 @@
         border-radius: 28px;
         padding: 56px;
         color: #fff;
-        background: linear-gradient(160deg, #1e3a5f 0%, #234f70 55%, #2a8f84 100%);
+        background: linear-gradient(160deg, #5c3a28 0%, #6e4630 55%, #8a5a30 100%);
         display: flex;
         align-items: center;
         gap: 48px;
