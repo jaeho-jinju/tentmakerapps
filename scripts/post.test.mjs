@@ -164,6 +164,17 @@ test("앱마다 어느 7일을 잡아도 weekly편씩 고른다", () => {
   }
   // 앱 4개·주 1편: 쓰지 않는 날이 있다
   assert.ok(perDay(1, "2026-11-13").some((day) => day.length === 0));
+
+  // daily 앱은 날마다 한 편이고, 나머지 앱은 그대로 weekly편씩이다
+  for (const start of ["2026-11-13", "2026-11-16"]) {
+    const week = days(start, 7).map((d) => pickApps(r, d, 3, ["b-app", "없는-앱"]));
+    for (const day of week) {
+      assert.equal(day.filter((p) => p === "b-app").length, 1);
+      assert.equal(new Set(day).size, day.length);
+      assert.ok(!day.includes("없는-앱"));
+    }
+    for (const a of ["a-app", "c-app", "d-app"]) assert.equal(week.flat().filter((p) => p === a).length, 3, `${start} ${a}`);
+  }
 });
 
 test("페이지는 글자를 이스케이프하고 sitemap에 한 번만 더한다", () => {
