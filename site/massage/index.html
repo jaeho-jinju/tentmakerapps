@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>모두의 지압 - 혈자리 지압·마사지</title>
+    <meta
+      name="description"
+      content="체했을 때, 머리가 아플 때, 잠이 안 올 때 어디를 어떻게 누를지 그림과 연구 출처로 알려 주는 혈자리 지압 안내 앱입니다."
+    />
+    <meta property="og:title" content="모두의 지압 - 혈자리 지압·마사지" />
+    <meta
+      property="og:description"
+      content="체했을 때, 머리가 아플 때, 잠이 안 올 때 어디를 어떻게 누를지 그림과 연구 출처로 알려 주는 혈자리 지압 안내 앱입니다."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tentmakerapps.com/massage/" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:image" content="https://tentmakerapps.com/massage/img/og.jpg" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://tentmakerapps.com/massage/" />
+    <link rel="icon" href="img/icon-180.png" />
+    <link rel="apple-touch-icon" href="img/icon-180.png" />
+    <link rel="preload" as="image" href="img/01.webp" />
+    <style>
+      :root {
+        --ink: #1f1a17;
+        --clay: #a84a27;
+        --peach: #f6cdb5;
+        --muted: #6a615a;
+        --mist: #f6f2ee;
+        --line: #e8e1da;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+        color: var(--ink);
+        line-height: 1.6;
+        word-break: keep-all;
+        background: #fff;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      b.hl {
+        color: var(--clay);
+      }
+      /* 살구색은 흰 바탕 글자로 쓰지 않고 형광펜 밑줄로만 쓴다 */
+      mark {
+        color: inherit;
+        background: linear-gradient(transparent 62%, var(--peach) 62%);
+      }
+
+      /* 머리 */
+      header .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 88px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .brand img {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+      }
+      .brand b {
+        display: block;
+        font-size: 18px;
+        line-height: 1.1;
+      }
+      .brand small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      header nav {
+        display: flex;
+        gap: 28px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      header nav a {
+        text-decoration: none;
+      }
+
+      /* 첫 화면: 앱 색(테라코타)의 옅은 빛 */
+      .top {
+        background: radial-gradient(60% 70% at 65% 45%, #f9dccb 0%, #fbf4ee 45%, #fff 85%);
+      }
+      .hero {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        padding: 40px 24px 96px;
+      }
+      .hero-text {
+        flex: 1;
+        max-width: 540px;
+      }
+      .hero h1 {
+        font-size: 46px;
+        line-height: 1.22;
+        letter-spacing: -0.03em;
+        margin: 0 0 20px;
+      }
+      .hero p {
+        font-size: 17px;
+        color: var(--muted);
+        margin: 0 0 20px;
+      }
+      .perks {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 28px;
+        padding: 0;
+      }
+      .perks li {
+        font-size: 13px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid #ecd0c0;
+      }
+      .perks li::before {
+        content: "✓ ";
+        color: var(--clay);
+      }
+      .stores {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .stores img {
+        display: block;
+        height: 52px;
+        width: auto;
+      }
+
+      .hero .notice {
+        margin: 20px 0 0;
+        font-size: 13px;
+      }
+      /* 아직 나오지 않은 스토어: 링크 없이 흐리게 */
+      .stores .soon {
+        position: relative;
+      }
+      .stores .soon img {
+        opacity: 0.45;
+      }
+      .stores .soon em {
+        position: absolute;
+        top: -9px;
+        right: -6px;
+        font-style: normal;
+        font-size: 11px;
+        font-weight: 700;
+        color: #fff;
+        background: var(--clay);
+        padding: 1px 8px;
+        border-radius: 999px;
+      }
+
+      /* 기울인 휴대폰 */
+      .phone {
+        width: 250px;
+        border: 8px solid #f6f2ee;
+        border-radius: 40px;
+        overflow: hidden;
+        background: #f6f2ee;
+        box-shadow:
+          0 0 0 1px #e3d8ce,
+          0 30px 60px rgb(110 50 25 / 0.16);
+      }
+      .phone img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 32px;
+      }
+      .devices {
+        flex: 1;
+        position: relative;
+        height: 600px;
+      }
+      .devices .phone {
+        position: absolute;
+      }
+      .devices .back {
+        right: 30px;
+        top: 70px;
+        width: 220px;
+        transform: rotate(9deg);
+      }
+      .devices .front {
+        left: 40px;
+        top: 0;
+        transform: rotate(-5deg);
+      }
+
+      /* 기능 */
+      .feature {
+        padding: 72px 0;
+      }
+      .feature:nth-of-type(even) {
+        background: #fbf9f6;
+      }
+      .feature .wrap {
+        display: flex;
+        align-items: center;
+        gap: 64px;
+      }
+      .feature .text {
+        flex: 1;
+        max-width: 460px;
+        margin-left: 6%;
+      }
+      .eyebrow {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--clay);
+        margin-bottom: 6px;
+      }
+      .feature h2 {
+        font-size: 36px;
+        line-height: 1.28;
+        letter-spacing: -0.02em;
+        margin: 0 0 16px;
+      }
+      .feature p {
+        color: var(--muted);
+        margin: 0 0 12px;
+      }
+      .feature .phone {
+        width: 230px;
+        transform: rotate(4deg);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        max-width: 260px;
+      }
+      .chips span {
+        font-size: 12px;
+        font-weight: 600;
+        color: #fff;
+        background: var(--clay);
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+
+      /* 그 밖에도 */
+      .more {
+        padding: 72px 24px 40px;
+      }
+      .more h2 {
+        text-align: center;
+        font-size: 32px;
+        margin: 0 0 40px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px 40px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .grid h3 {
+        font-size: 16px;
+        margin: 0 0 4px;
+      }
+      .grid p {
+        margin: 0;
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      /* 알아 두기 */
+      .facts {
+        max-width: 900px;
+        margin: 56px auto 0;
+        padding: 28px 32px;
+        border-radius: 20px;
+        background: var(--mist);
+      }
+      .facts h2 {
+        font-size: 20px;
+        text-align: left;
+        margin: 0 0 12px;
+      }
+      .facts ul {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .facts li + li {
+        margin-top: 4px;
+      }
+
+      /* 마지막 받기 카드 */
+      .cta {
+        margin: 56px auto 0;
+        max-width: 1000px;
+        border-radius: 28px;
+        padding: 56px;
+        color: #fff;
+        background: linear-gradient(160deg, #7a3419 0%, #984322 55%, #b4532e 100%);
+        display: flex;
+        align-items: center;
+        gap: 48px;
+      }
+      .cta .text {
+        flex: 1;
+      }
+      .cta h2 {
+        font-size: 34px;
+        line-height: 1.25;
+        margin: 0 0 24px;
+      }
+      .cta h2 em {
+        font-style: normal;
+        color: #ffe3cb;
+      }
+      .cta .perks li {
+        background: rgb(255 255 255 / 0.1);
+        border-color: rgb(255 255 255 / 0.35);
+      }
+      .cta .perks li::before {
+        color: #ffe3cb;
+      }
+      .video {
+        flex: none;
+        width: 240px;
+        aspect-ratio: 9 / 16;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #000;
+        position: relative;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      .video img,
+      .video iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        object-fit: cover;
+      }
+      .video .play {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: rgb(0 0 0 / 0.55);
+        color: #fff;
+        font-size: 26px;
+        line-height: 64px;
+        text-align: center;
+      }
+
+      footer {
+        padding: 56px 0 48px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      footer .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      footer p {
+        margin: 0 0 6px;
+        max-width: 720px;
+      }
+      footer nav {
+        display: flex;
+        gap: 20px;
+      }
+
+      /* 휴대폰 폭 */
+      @media (max-width: 760px) {
+        header nav {
+          display: none;
+        }
+        header .wrap {
+          height: 72px;
+        }
+        .hero {
+          flex-direction: column;
+          text-align: center;
+          padding: 16px 24px 40px;
+          gap: 24px;
+        }
+        .hero h1 {
+          font-size: 32px;
+        }
+        .hero p {
+          font-size: 16px;
+        }
+        .perks,
+        .stores {
+          justify-content: center;
+        }
+        .stores {
+          gap: 10px;
+        }
+        .stores img {
+          height: 46px;
+        }
+        .devices {
+          width: 100%;
+          height: 420px;
+          flex: none;
+        }
+        .devices .front {
+          width: 190px;
+          left: calc(50% - 150px);
+        }
+        .devices .back {
+          width: 170px;
+          right: calc(50% - 160px);
+          top: 50px;
+        }
+        .feature {
+          padding: 48px 0;
+        }
+        .feature .wrap {
+          flex-direction: column;
+          gap: 28px;
+          text-align: center;
+        }
+        .feature .text {
+          margin: 0;
+        }
+        .feature h2 {
+          font-size: 27px;
+        }
+        .feature .phone {
+          width: 190px;
+        }
+        .chips {
+          justify-content: center;
+          max-width: none;
+        }
+        .more h2 {
+          font-size: 26px;
+        }
+        .grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 24px 20px;
+        }
+        .facts {
+          margin: 40px 16px 0;
+          padding: 24px 20px;
+        }
+        .cta {
+          margin: 32px 16px 0;
+          padding: 40px 16px;
+          flex-direction: column;
+          text-align: center;
+          gap: 32px;
+        }
+        .cta h2 {
+          font-size: 26px;
+        }
+        .video {
+          width: 200px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <header>
+        <div class="wrap">
+          <a class="brand" href="#">
+            <img src="img/icon.webp" alt="" width="40" height="40" />
+            <span><b>모두의 지압</b><small>아플 때 누르는 혈자리</small></span>
+          </a>
+          <nav>
+            <a href="#features">기능</a>
+            <a href="#video">영상</a>
+            <a href="mailto:ovsoce@gmail.com">문의</a>
+          </nav>
+        </div>
+      </header>
+
+      <section class="hero wrap">
+        <div class="hero-text">
+          <h1>불편할 때 어디를 누를지,<br /><mark>그림</mark>으로 봐요</h1>
+          <p>
+            체했을 때, 머리가 아플 때, 잠이 안 올 때. 테마를 고르면
+            <b class="hl">누를 혈자리</b>와 <b class="hl">찾는 법</b>,
+            <b class="hl">누르는 시간</b>을 알려 줘요.
+          </p>
+          <ul class="perks">
+            <li>로그인 없음</li>
+            <li>그림 보며 따라 하기</li>
+            <li>연구 출처 링크</li>
+          </ul>
+          <div class="stores">
+            <a href="https://play.google.com/store/apps/details?id=io.github.ovso.massage"
+              ><img
+                src="img/googleplay-ko.webp"
+                alt="Google Play에서 다운로드하기"
+                width="175"
+                height="52"
+            /></a>
+            <span class="soon"
+              ><img
+                src="img/appstore-ko.svg"
+                alt="App Store에서 다운로드(준비 중)"
+                width="169"
+                height="52"
+              /><em>준비 중</em></span
+            >
+          </div>
+          <p class="notice">모두의 지압은 의료기기가 아니며, 어떤 질환도 진단·치료·완치·예방하지 않습니다.</p>
+        </div>
+        <div class="devices">
+          <div class="phone back">
+            <img
+              src="img/04.webp"
+              alt="손목의 신문 자리를 엄지로 누르는 그림이 나오는 따라 하기 화면"
+              width="540"
+              height="1174"
+            />
+          </div>
+          <div class="phone front">
+            <img
+              src="img/01.webp"
+              alt="소화가 안 될 때, 머리가 아플 때 같은 테마가 모인 홈 화면"
+              width="540"
+              height="1174"
+            />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <main id="features">
+      <section class="feature">
+        <div class="wrap">
+          <div class="text">
+            <div class="eyebrow">테마 11개 · 따라 하기</div>
+            <h2>찾기, 누르기, 반대쪽.<br />그림을 보며 따라 해요.</h2>
+            <p>
+              [따라 하기 시작]을 누르면 한 화면에 지압점이 하나씩 나와요. 내 속도에 맞춰 [다음 지압점]으로 넘기고, 그림은 두 손가락으로 벌려 크게 봐요.
+            </p>
+          </div>
+          <div class="phone">
+            <img
+              src="img/03.webp"
+              alt="손목 주름과 신문 자리를 그림으로 짚어 주는 따라 하기 화면"
+              width="540"
+              height="1174"
+              loading="lazy"
+            />
+          </div>
+          <div class="chips">
+            <span>소화가 안 될 때</span>
+            <span>생리통이 있을 때</span>
+            <span>머리가 아플 때</span>
+            <span>변비가 있을 때</span>
+            <span>코가 막힐 때</span>
+            <span>멀미할 때</span>
+            <span>속이 메스꺼울 때</span>
+            <span>뒷목·어깨가 뻐근할 때</span>
+            <span>잠이 안 올 때</span>
+            <span>허리가 아플 때</span>
+            <span>긴장될 때</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature">
+        <div class="wrap">
+          <div class="text">
+            <div class="eyebrow">부위로 찾기</div>
+            <h2>지압점마다<br />찾는 법이 있어요.</h2>
+            <p>
+              뼈와 주름에서 시작해 내 손가락 너비로 자리를 찾아요. 지압점과 마사지 자리 19곳을 몸의 부위로 나눠 모았고, 그림은 모두 직접 그렸어요.
+            </p>
+          </div>
+          <div class="phone">
+            <img
+              src="img/07.webp"
+              alt="풍지 자리의 그림과 찾는 법이 있는 지압점 화면"
+              width="540"
+              height="1174"
+              loading="lazy"
+            />
+          </div>
+          <div class="chips">
+            <span>머리·목·어깨</span>
+            <span>손·팔</span>
+            <span>배·허리</span>
+            <span>발·다리</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature">
+        <div class="wrap">
+          <div class="text">
+            <div class="eyebrow">근거 자료</div>
+            <h2>참고한 연구를<br />앱에서 바로 봐요.</h2>
+            <p>
+              테마 화면의 '이 테마의 근거 자료'에서 참고한 논문을 보고, 원문 링크로 넘어가요. 경혈 위치는 WHO 서태평양지역 표준경혈위치(2008)를 따랐어요.
+            </p>
+          </div>
+          <div class="phone">
+            <img
+              src="img/05.webp"
+              alt="테마마다 참고한 논문이 모인 근거 자료 화면"
+              width="540"
+              height="1174"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="more wrap">
+        <h2>그 밖에도…</h2>
+        <div class="grid">
+          <div>
+            <h3>말하듯 검색</h3>
+            <p>"체했어", "머리 아파"처럼 써도 테마를 찾아요. 검색어는 기기 밖으로 보내지 않아요.</p>
+          </div>
+          <div>
+            <h3>내 지압</h3>
+            <p>자주 쓰는 테마를 ☆로 담아 첫 화면에서 바로 열어요.</p>
+          </div>
+          <div>
+            <h3>내 기록</h3>
+            <p>따라 한 뒤 '지금은 어때요?'에 답하면 날짜별로 다시 봐요. 기기에만 남아요.</p>
+          </div>
+          <div>
+            <h3>추천</h3>
+            <p>도움이 된 테마를 추천해요. 누가 추천했는지는 남지 않아요.</p>
+          </div>
+          <div>
+            <h3>관련 유튜브 영상</h3>
+            <p>그 테마의 지압 영상을 유튜브에서 찾아 줘요.</p>
+          </div>
+          <div>
+            <h3>밝게 · 어둡게</h3>
+            <p>화면 밝기를 기기 설정대로, 또는 늘 밝게나 어둡게로 골라요.</p>
+          </div>
+        </div>
+
+        <div class="facts">
+          <h2>꼭 읽어 주세요</h2>
+          <ul>
+            <li>모두의 지압은 의료기기가 아니며, 어떤 질환도 진단·치료·완치·예방하지 않습니다. 의학적 조언·진단·치료가 필요하면 의사 등 보건의료 전문가와 상담하세요.</li>
+            <li>만든 사람은 의료인이 아니에요. 증상이 심하거나 오래가면 진료를 받으세요.</li>
+            <li>상처·염증·멍이 있는 곳은 누르지 마세요.</li>
+            <li>임신 중이거나 피를 묽게 하는 약을 먹는다면 아주 약하게 하거나 먼저 의사와 상의하세요.</li>
+            <li>누르기 전에 앱의 '누르기 전 주의'를 먼저 읽어 주세요.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cta" id="video">
+        <div class="text">
+          <h2>지금 불편한 곳,<br /><em>누를 자리</em>부터 찾아보세요.</h2>
+          <ul class="perks">
+            <li>로그인 없음</li>
+            <li>그림 보며 따라 하기</li>
+            <li>연구 출처 링크</li>
+          </ul>
+          <div class="stores">
+            <a href="https://play.google.com/store/apps/details?id=io.github.ovso.massage"
+              ><img
+                src="img/googleplay-ko.webp"
+                alt="Google Play에서 다운로드하기"
+                width="175"
+                height="52"
+            /></a>
+            <span class="soon"
+              ><img
+                src="img/appstore-ko.svg"
+                alt="App Store에서 다운로드(준비 중)"
+                width="169"
+                height="52"
+              /><em>준비 중</em></span
+            >
+          </div>
+        </div>
+        <button
+          class="video"
+          type="button"
+          aria-label="14초 소개 영상 재생"
+          onclick="
+            this.innerHTML =
+              '<iframe src=&quot;https://www.youtube-nocookie.com/embed/mx9lROwJ0o4?autoplay=1&amp;playsinline=1&quot; title=&quot;모두의 지압 소개 영상&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture&quot; allowfullscreen></iframe>'
+          "
+        >
+          <img src="img/poster.webp" alt="" width="300" height="533" loading="lazy" />
+          <span class="play">▶</span>
+        </button>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <p><b>모두의 지압</b> · TheTentmaker</p>
+          <p>모두의 지압은 의료기기가 아니며, 어떤 질환도 진단·치료·완치·예방하지 않습니다.</p>
+          <p>
+            내 지압과 내 기록은 기기 안에만 저장돼요. 앱 이용 통계·오류 보고·광고를 위해 Google
+            서비스가 정보를 수집해요.
+          </p>
+        </div>
+        <nav>
+          <a href="/massage/posts/">블로그</a>
+          <a href="https://sites.google.com/view/massage-privacy">개인정보처리방침</a>
+          <a href="mailto:ovsoce@gmail.com">문의</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
