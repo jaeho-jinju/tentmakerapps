@@ -1,0 +1,8 @@
+{
+  "name": "tentmakerapps-daily-post",
+  "main": "daily-post.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false, // 밖에서 부르는 주소를 만들지 않는다
+  "preview_urls": false,
+  "triggers": { "crons": ["17 0 * * *"] } // UTC. 매일 09:17(한국)
+}

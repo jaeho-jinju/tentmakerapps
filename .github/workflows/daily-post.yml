@@ -6,8 +6,8 @@ name: 매일 글
 
 on:
   schedule:
-    - cron: "17 0 * * *" # 매일 09:17(한국). 정각은 몰려서 늦거나 빠질 수 있어 피한다.
-  workflow_dispatch:
+    - cron: "17 0 * * *" # 예비. 매일 09:17(한국)이지만 반나절쯤 늦는 날이 많다.
+  workflow_dispatch: # 제시간 실행은 Cloudflare Worker(worker/)가 이것으로 부른다.
 
 permissions:
   contents: write
@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main # 두 실행이 겹쳐 기다렸어도 앞 실행이 올린 글까지 받는다
       - uses: actions/setup-node@v7
         with:
           node-version: 24

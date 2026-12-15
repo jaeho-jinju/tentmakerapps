@@ -177,6 +177,19 @@ test("앱마다 어느 7일을 잡아도 weekly편씩 고른다", () => {
   }
 });
 
+test("그 날짜의 글이 이미 있는 앱은 고르지 않는다", () => {
+  const r = fs.mkdtempSync(path.join(os.tmpdir(), "pick-again-test-"));
+  for (const a of ["a-app", "b-app"]) {
+    fs.mkdirSync(path.join(r, "apps", a, "posts"), { recursive: true });
+    fs.writeFileSync(path.join(r, "apps", a, "facts.yaml"), "facts: []\n");
+  }
+  const pick = (date) => pickApps(r, date, 7, ["b-app"]);
+  assert.deepEqual(pick("2026-12-16"), ["b-app", "a-app"]);
+  fs.writeFileSync(path.join(r, "apps", "b-app", "posts", "x.md"), '---\ntitle: "x"\ndate: "2026-12-16"\n---\n\n본문\n');
+  assert.deepEqual(pick("2026-12-16"), ["a-app"]);
+  assert.deepEqual(pick("2026-12-17"), ["b-app", "a-app"]);
+});
+
 test("페이지는 글자를 이스케이프하고 sitemap에 한 번만 더한다", () => {
   const html = renderPage(splitPost(reply({}, "<b>167곳</b>")), facts, "mapquilt", "2026-11-10", root);
   assert.ok(html.includes("&lt;b&gt;167곳&lt;/b&gt;"));

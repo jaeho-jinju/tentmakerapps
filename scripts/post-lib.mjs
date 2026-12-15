@@ -30,6 +30,7 @@ export function listApps(root) {
  * 오늘 글을 쓸 앱들. 한 주 몫(앱 수 × weekly편)을 7일에 고르게 나누고, facts.yaml이 있는 앱을 이름순으로
  * 돌아가며 채운다. 날마다 같은 차례가 7일 주기로 되풀이되므로 어느 7일을 잡아도 앱마다 weekly편이다.
  * 날에 따라 0편일 수도, 여러 편일 수도 있다. daily에 있는 앱은 이 차례에서 빼고 날마다 한 편씩 맨 앞에 둔다.
+ * 그 날짜의 글이 이미 있는 앱은 뺀다. 하루에 두 번 돌아도 같은 앱 글이 두 편 올라가지 않는다.
  */
 export function pickApps(root, date, weekly = WEEKLY, daily = DAILY) {
   const all = listApps(root);
@@ -40,7 +41,8 @@ export function pickApps(root, date, weekly = WEEKLY, daily = DAILY) {
   const d = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86400000) % 7;
   const from = Math.floor((d * total) / 7);
   const to = Math.floor(((d + 1) * total) / 7);
-  return [...everyDay, ...Array.from({ length: to - from }, (_, i) => apps[(from + i) % apps.length])];
+  const picked = [...everyDay, ...Array.from({ length: to - from }, (_, i) => apps[(from + i) % apps.length])];
+  return picked.filter((a) => !loadPosts(root, a).some((p) => p.date === date));
 }
 
 export function loadFacts(root, app) {
