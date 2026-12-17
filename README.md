@@ -15,7 +15,7 @@
 
 ## 매일 글
 
-`.github/workflows/daily-post.yml`이 매일 09:17(한국)에 돈다. Cloudflare Worker(`worker/`)가 제시간에 부르고, 몇 시간씩 늦는 GitHub 예약은 예비로 둔다. 앱마다 한 주에 `WEEKLY`편(`scripts/post-lib.mjs`, 지금 3)을 올린다. `DAILY`에 적은 앱(지금 `hotkey`·`massage`)은 날마다 한 편이다.
+`.github/workflows/daily-post.yml`이 매일 09:17(한국)에 돈다. Cloudflare Worker(`worker/`)가 제시간에 부르고, 몇 시간씩 늦는 GitHub 예약은 예비로 둔다. 앱마다 한 주에 `WEEKLY`편(`scripts/post-lib.mjs`, 지금 3)을 올린다. `DAILY`에 적은 앱(지금 `hotkey`·`massage`·`right-to-know`)은 날마다 한 편이다.
 
 - 한 주 몫(앱 수 × `WEEKLY`편)을 7일에 고르게 나누고, 앱은 이름순으로 돌아가며 채운다. 그래서 날에 따라 0편·1편·여러 편이다. 앱이 늘면 하루 편수가 저절로 늘고, 앱마다 한 주 편수는 그대로다.
 - `DAILY` 앱은 이 차례에서 빠지고 날마다 맨 앞에 한 편씩 더한다. 나머지 앱은 그대로 한 주에 `WEEKLY`편이다.

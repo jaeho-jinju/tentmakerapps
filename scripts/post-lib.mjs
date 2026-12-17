@@ -11,7 +11,7 @@ export const LIMITS = { body: 300, title: 40, description: 80, paragraphs: 3, fa
 export const WEEKLY = 3;
 
 /** 날마다 한 편씩 쓰는 앱. 이 앱들은 WEEKLY 차례에서 빠진다. */
-export const DAILY = ["hotkey", "massage"];
+export const DAILY = ["hotkey", "massage", "right-to-know"];
 
 /** 한국 날짜(YYYY-MM-DD). */
 export function kstDate(now = new Date()) {
