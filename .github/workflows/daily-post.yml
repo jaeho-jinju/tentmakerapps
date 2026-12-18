@@ -6,8 +6,8 @@ name: 매일 글
 
 on:
   schedule:
-    - cron: "17 0 * * *" # 예비. 매일 09:17(한국)이지만 반나절쯤 늦는 날이 많다.
-  workflow_dispatch: # 제시간 실행은 Cloudflare Worker(worker/)가 이것으로 부른다.
+    - cron: "17 0 * * *" # 매일 09:17(한국). 실제로는 몇 시간씩 늦게 돈다.
+  workflow_dispatch:
 
 permissions:
   contents: write
