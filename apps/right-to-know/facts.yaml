@@ -8,10 +8,11 @@
 #
 # source 적는 법
 #   right-to-know:<경로>   jaeho-jinju/right-to-know 저장소의 파일
+#   rn-apps:<경로>         jaeho-jinju/rn-apps 저장소의 파일(앱 저장소를 옮긴 곳)
 #   listing.md             스토어 문안(_assets/right-to-know/store/listing.md, 저장소 밖)
 #   tentmakerapps:<경로>   이 저장소의 파일
 
-checked: "2026-11-10"
+checked: "2026-12-17"
 
 app:
   name: 어린이집 정보공개
@@ -71,7 +72,7 @@ facts:
       - right-to-know:CONTEXT.md 공표 기록
 
   - id: news
-    fact: 뉴스 탭에서 어린이집 관련 최신 기사를 찾아본다.
+    fact: 뉴스 탭에서 어린이집 관련 기사를 찾아본다.
     source:
       - listing.md 무엇을 볼 수 있나요
 
@@ -116,7 +117,7 @@ facts:
       - right-to-know:docs/adr/0005-raw-text-plus-derived-tags.md
 
   - id: snapshot
-    fact: 상세 화면의 명칭·대표자·원장은 위반당시 값이라 지금과 다를 수 있다. 상세 화면 위에 이 안내가 늘 있다.
+    fact: 위반시설 상세 화면의 대표자·원장은 위반당시 값을 먼저 보여 주고, 지금 값이 다르면 함께 보여 준다. 상세 화면 위에 지금과 다를 수 있다는 안내가 늘 있다.
     source:
       - listing.md 원문 그대로 보여줍니다
       - right-to-know:docs/adr/0013-concept-tone-name-editorial-ads.md 편집 원칙 2
@@ -151,7 +152,7 @@ facts:
       - right-to-know:docs/adr/0018-search-filter-sort-external-map.md
 
   - id: no-login
-    fact: 회원가입이나 로그인이 없고 개인정보를 입력받지 않는다. 광고 표시를 위해 광고 ID를 쓴다.
+    fact: 회원가입이나 로그인이 없고 개인정보를 입력받지 않는다. 광고 표시를 위해 안드로이드에서는 광고 ID, 아이폰에서는 기기 식별자를 쓴다.
     source:
       - listing.md 광고와 개인정보
       - right-to-know:docs/adr/0023-privacy-policy-and-data-safety.md
@@ -166,6 +167,139 @@ facts:
     fact: 다크 모드를 지원한다.
     source:
       - listing.md 출시 노트
+
+  - id: news-keywords
+    fact: 뉴스 탭에는 '어린이집 아동학대'·'어린이집 보조금 부정수급'·'어린이집 원장 처분'·'보육교직원 자격정지' 네 가지 키워드가 있다. 검색어를 직접 넣는 칸은 없다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/news/ui/listModel.ts
+
+  - id: news-order
+    fact: 뉴스는 관련도 순서라 오래된 기사도 섞여 나온다. 목록에 기사마다 게시 날짜가 있고, 누르면 브라우저로 기사 원문이 열린다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/news/ui/NewsListScreen.tsx
+
+  - id: video-play
+    fact: 영상은 앱 안에서 바로 재생된다. 다른 탭으로 가면 재생이 멈춘다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/video/ui/VideoListScreen.tsx
+
+  - id: video-topics
+    fact: 영상 탭에는 아동학대 의심 징후, 신고 방법과 신고 뒤 절차, 어린이집 CCTV 열람을 다룬 영상이 있다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/video/data/curated-videos.json
+
+  - id: video-reports
+    fact: 최근 사건 보도 영상은 앱에 모아 두지 않는다. 영상 탭 맨 아래 키워드를 누르면 외부 영상 검색 결과로 넘어간다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/video/ui/VideoListScreen.tsx
+
+  - id: attachment-view
+    fact: 공표 기록의 첨부 문서는 내려받지 않고 앱 안에서 바로 볼 수 있다. 한글 문서도 뷰어 앱 없이 열린다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/publication-record/ui/PublicationRecordScreen.tsx
+      - App Store·Google Play 출시 노트(26.50.1)
+
+  - id: attachment-save
+    fact: 첨부 문서를 내려받으면 아이폰에서는 공유 화면이 열려 '파일' 앱에 저장할 수 있고, 안드로이드에서는 휴대폰에 내려받는다. 내려받은 한글 문서는 뷰어 앱이 있어야 열린다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/publication-record/data/attachmentFile.ts
+
+  - id: records-by-tab
+    fact: 공표 기록은 위반시설 탭에서 열면 어린이집 공표 문서, 위반행위자 탭에서 열면 보육교직원 공표 문서 목록이 나온다.
+    source:
+      - rn-apps:apps/right-to-know/docs/adr/0004-publication-period-not-computed-display-cap.md
+
+  - id: records-order
+    fact: 공표 기록은 교육부 게시판 등록일이 최근인 것부터 보여 준다. 등록일은 처분일이 아니다. 이 화면에는 검색과 지역 고르기가 없다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/publication-record/ui/listModel.ts
+
+  - id: records-removed
+    fact: 교육부 게시판 글도 공표가 끝나면 지워질 수 있어서, 공표 기록에 지난 공표가 모두 남아 있지는 않다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/about/ui/AboutScreen.tsx
+
+  - id: board-link
+    fact: 상세 화면의 '교육부 게시판에서 이 공표 보기' 단추는 위반당시 어린이집 이름과 시·군·구가 맞는 게시글이 하나뿐일 때만 나온다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/publication-record/ui/boardLink.ts
+
+  - id: offline
+    fact: 인터넷이 안 되면 마지막으로 받은 위반시설·위반행위자 목록을 갱신 날짜와 함께 보여 준다. 받은 지 7일이 지난 목록은 보여 주지 않는다.
+    source:
+      - rn-apps:apps/right-to-know/src/core/listState.ts
+
+  - id: region-saved
+    fact: 고른 지역은 앱을 다시 켜도 그대로 남는다. 검색어·설립 유형·정렬은 앱을 다시 켜면 처음으로 돌아간다.
+    source:
+      - rn-apps:apps/right-to-know/src/core/listQuery/useListQuery.ts
+
+  - id: region-empty
+    fact: 고른 지역에 공표 중인 건이 없으면 없다고 알려 주고, '전국 보기'를 누르면 전국 목록으로 돌아간다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/violation-facility/ui/FacilityListScreen.tsx
+
+  - id: search-match
+    fact: 검색은 이름 일부만 넣어도 되고 띄어쓰기가 달라도 찾는다. 초성 검색은 없다.
+    source:
+      - rn-apps:apps/right-to-know/src/core/listQuery/select.ts
+
+  - id: search-name
+    fact: 어린이집 이름 검색은 위반시설 탭에서는 지금 이름, 위반행위자 탭에서는 위반당시 이름으로 찾는다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/violation-facility/ui/listModel.ts
+      - rn-apps:apps/right-to-know/src/features/violation-actor/ui/listModel.ts
+
+  - id: type-multi
+    fact: 설립 유형은 여러 개를 함께 고를 수 있고, 지금 보는 지역의 목록에 있는 유형만 나온다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/violation-facility/ui/listModel.ts
+
+  - id: renamed
+    fact: 위반시설 상세 맨 위 이름은 지금 이름이고, 위반당시 이름이 다르면 그 아래에 함께 보여 준다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/violation-facility/ui/detailModel.ts
+
+  - id: people-detail-only
+    fact: 대표자·원장은 위반시설 목록에는 나오지 않고 상세 화면에만 나온다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/violation-facility/ui/FacilityDetailScreen.tsx
+
+  - id: actor-region-only
+    fact: 위반행위자 상세는 지역을 시·군·구까지만 보여 준다. 어린이집 주소와 지도 단추는 없다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/violation-actor/ui/detailModel.ts
+
+  - id: not-linked
+    fact: 위반시설과 위반행위자는 따로 된 목록이고, 앱이 둘을 서로 이어 주지 않는다.
+    source:
+      - rn-apps:apps/right-to-know/docs/adr/0002-independent-sources-no-cross-linking.md
+
+  - id: badge-kinds
+    fact: 처분 배지에는 폐쇄, 자격취소, 운영정지, 자격정지, 과징금, 반환·환수, 시정명령, 과태료 같은 이름이 붙는다. 순서는 원문에 나온 차례다.
+    source:
+      - rn-apps:apps/right-to-know/src/core/ui/dispositionBadges.ts
+
+  - id: brightness
+    fact: 설정에서 화면 밝기를 '기기 설정 따름'·'밝게'·'어둡게' 가운데 고른다. 고른 값은 앱을 다시 켜도 남는다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/settings/ui/SettingsScreen.tsx
+
+  - id: first-notice
+    fact: 앱을 처음 켜면 자료의 출처와 보여 주는 원칙을 적은 안내가 한 장 나온다. 약관에 동의하는 단계는 없다.
+    source:
+      - rn-apps:apps/right-to-know/src/features/about/ui/FirstRunNoticeScreen.tsx
+
+  - id: os-versions
+    fact: 아이폰은 iOS 16.4 이상, 안드로이드 폰은 안드로이드 7.0 이상에서 쓸 수 있다.
+    source:
+      - App Store 조회 API·Google Play 앱 페이지(2026-12-17, 버전 26.50.1)
+
+  - id: usage-stats
+    fact: 앱 사용 통계와 오류 기록은 모은다. 검색어, 어린이집 이름, 어떤 공표를 열었는지는 통계로 보내지 않는다.
+    source:
+      - rn-apps:apps/right-to-know/src/core/reporting/events.ts
+      - rn-apps:apps/right-to-know/src/features/about/ui/AboutScreen.tsx
 
 # 글에서 쓰지 않는 것. 앱·스토어 문안 원칙을 글에도 그대로 쓴다. words에 있는 말이 글에 있으면 검사에서 떨어진다.
 avoid:
