@@ -7,20 +7,20 @@
 # 글도 앱의 규칙(massage docs/content-rules.md §4)을 그대로 따른다. 연구가 적거나 엇갈리면 그대로 밝히고, 낫는다고 쓰지 않는다.
 # 테마 사실(theme-*)의 근거 문장과 임신 문장은 글에서도 빼지 않는다.
 #
-# App Store는 심사 중이라(rn-apps#144) 안드로이드만 적었다. 출시되면 app_store를 넣고, stores 사실과 avoid의 platform을 고친다.
+# App Store는 2026-12-21에 나왔다(26.51.0). iPad는 받지 않는다(app.json supportsTablet false).
 #
 # source 적는 법
 #   massage:<경로>         jaeho-jinju/rn-apps 저장소 apps/massage의 파일
 #   tentmakerapps:<경로>   이 저장소의 파일
 
-checked: "2026-12-16"
+checked: "2026-12-21"
 
 app:
   name: 모두의 지압
   tagline: 아플 때 누르는 혈자리
   developer: TheTentmaker
   page: https://tentmakerapps.com/massage/
-  app_store: null
+  app_store: https://apps.apple.com/kr/app/id6846228400
   google_play: https://play.google.com/store/apps/details?id=io.github.ovso.massage
   privacy: https://sites.google.com/view/massage-privacy
   notice: 모두의 지압은 의료기기가 아니며, 어떤 질환도 진단·치료·완치·예방하지 않습니다. 임신 중이거나 피를 묽게 하는 약을 먹는다면 먼저 의사와 상의하고, 증상이 심하거나 오래가면 진료를 받으세요.
@@ -28,8 +28,9 @@ app:
 facts:
   # 앱
   - id: stores
-    fact: 안드로이드 앱이고, Google Play에서 받을 수 있다.
+    fact: 아이폰과 안드로이드 앱이고, App Store와 Google Play에서 받을 수 있다.
     source:
+      - App Store 조회 API(2026-12-21, 버전 26.51.0)
       - Google Play 앱 페이지(2026-12-16, 응답 200, 버전 26.51.0)
 
   - id: free-ads
@@ -323,12 +324,6 @@ avoid:
     words: [1촌, 3촌, 센티, cm, 반사구, 수지침]
     source:
       - massage:CONTEXT.md 손가락 너비, 지압점 _Avoid_
-
-  - id: platform
-    rule: 지금은 안드로이드에서만 받을 수 있다. 아이폰에서도 되는 것처럼 쓰지 않는다.
-    words: [아이폰, iPhone, App Store, 앱스토어, 앱 스토어]
-    source:
-      - rn-apps#144(App Store 심사 중, 2026-12-15)
 
   - id: privacy-accuracy
     rule: 광고와 Google 서비스의 정보 수집이 있으니 광고가 없다거나 아무 정보도 수집하지 않는다고 쓰지 않는다.
