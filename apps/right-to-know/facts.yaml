@@ -12,7 +12,7 @@
 #   listing.md             스토어 문안(_assets/right-to-know/store/listing.md, 저장소 밖)
 #   tentmakerapps:<경로>   이 저장소의 파일
 
-checked: "2026-12-17"
+checked: "2026-12-24"
 
 app:
   name: 어린이집 정보공개
@@ -25,9 +25,10 @@ app:
 
 facts:
   - id: unofficial
-    fact: 교육부·어린이집정보공개포털이 공표한 자료를 출처 표시하여 그대로 보여주는 비공식 앱이며 정부 기관과 무관하다.
+    fact: 교육부·어린이집정보공개포털이 공표·공시한 자료를 출처 표시하여 그대로 보여주는 비공식 앱이며 정부 기관과 무관하다.
     source:
       - listing.md 긴 설명 첫 문단
+      - rn-apps:apps/right-to-know/src/core/notice.ts
       - right-to-know:docs/adr/0013-concept-tone-name-editorial-ads.md 톤
 
   - id: sources
@@ -300,6 +301,43 @@ facts:
     source:
       - rn-apps:apps/right-to-know/src/core/reporting/events.ts
       - rn-apps:apps/right-to-know/src/features/about/ui/AboutScreen.tsx
+
+  - id: watch
+    fact: 지켜보기 탭에 아이가 다니거나 대기 중인 어린이집을 5곳까지 등록할 수 있다.
+    source:
+      - listing.md 지켜보기
+      - rn-apps:apps/right-to-know/src/features/watch/data/watchlist.ts
+      - App Store·Google Play 출시 노트(26.52.0)
+
+  - id: watch-alerts
+    fact: 지켜보기에 등록한 어린이집의 보육교사 수·현원·정원이 바뀌거나, 휴지·재개되면 그날 한 번 알림이 온다. 포털 목록에서 빠진 곳은 이틀 잇달아 없을 때 한 번 알린다.
+    source:
+      - listing.md 지켜보기
+      - rn-apps:apps/right-to-know/docs/adr/0029-watch-collect-compare-notify.md §2 정정(J-04)
+
+  - id: watch-now
+    fact: 지켜보기에 등록한 어린이집마다 지금 값(보육교사 수·현원·정원·운영현황·입소대기 수·보육교사 근속 구성)을 값을 모은 날과 함께 보여 준다.
+    source:
+      - listing.md 지켜보기
+      - rn-apps:apps/right-to-know/src/features/watch/ui/WatchDetailScreen.tsx
+
+  - id: watch-history
+    fact: 지켜보기에 등록한 어린이집마다 바뀐 값을 날짜별 변화 기록으로 보여 준다. 마지막으로 본 뒤 바뀐 것에는 '새 변화' 표시가 붙는다.
+    source:
+      - listing.md 지켜보기
+      - rn-apps:apps/right-to-know/CONTEXT.md 변화 기록, 새 변화
+
+  - id: watch-daily
+    fact: 지켜보기는 어린이집정보공개포털에 공시된 값을 하루 한 번 모아 견준다. 변화 기록의 날짜는 앱이 바뀐 것을 확인한 날이고, 실제로 바뀐 날과 다를 수 있다.
+    source:
+      - listing.md 지켜보기
+      - rn-apps:apps/right-to-know/CONTEXT.md 확인한 날
+
+  - id: watch-off
+    fact: 지켜보기 알림은 앱의 설정에서 끌 수 있다. 알림을 꺼도 등록한 어린이집 목록은 남는다.
+    source:
+      - listing.md 지켜보기
+      - rn-apps:apps/right-to-know/CONTEXT.md 지켜보기 알림
 
 # 글에서 쓰지 않는 것. 앱·스토어 문안 원칙을 글에도 그대로 쓴다. words에 있는 말이 글에 있으면 검사에서 떨어진다.
 avoid:
