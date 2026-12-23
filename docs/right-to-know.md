@@ -25,7 +25,8 @@
 
 | 파일 | 재료 | 만드는 법 |
 | --- | --- | --- |
-| `img/01·02·03·05·06.webp` | `old-before-2026-12-22/ios/screenshots/<번호>-*.png`(1320×2868) | `cwebp -q 80 -resize 540 0` |
+| `img/01·02·03·06.webp` | `ios/screenshots/`의 `03-facility-list`·`04-facility-detail`·`05-actor-list`·`07-actor-detail`(차례대로, 1320×2868) | `cwebp -q 80 -resize 540 0` |
+| `img/05.webp` | `old-before-2026-12-22/ios/screenshots/05-region-sheet.png`(1320×2868). 새 스토어 그림에는 지역 고르기 화면이 없다 | `cwebp -q 80 -resize 540 0` |
 | `img/watch.webp` | `ios/screenshots/02-watch-detail.png`(1320×2868) | `cwebp -q 80 -resize 540 0` |
 | `img/poster.webp` | `video/youtube.mp4` 0.5초 장면 | `ffmpeg -ss 0.5 -i … -frames:v 1 -vf scale=300:-1` 뒤 `cwebp -q 75` |
 | `img/korea.svg` | `site/mapquilt/img/korea.svg` | 선 색 `#3d7ea6`을 `#6e4630`으로 바꾼다 |
