@@ -7,11 +7,11 @@ import YAML from "yaml";
 export const SITE = "https://tentmakerapps.com";
 export const LIMITS = { body: 300, title: 40, description: 80, paragraphs: 3, facts: 2 };
 
-/** 앱마다 한 주에 올리는 글 수. 이 숫자만 고치면 앱이 몇 개든 하루에 올릴 글 수가 맞춰진다. */
-export const WEEKLY = 3;
+/** 앱마다 한 주에 올리는 글 수. 이 숫자만 고치면 앱이 몇 개든 하루에 올릴 글 수가 맞춰진다. 0이면 멈춤(2027-01-01부터, 이유는 README). */
+export const WEEKLY = 0;
 
 /** 날마다 한 편씩 쓰는 앱. 이 앱들은 WEEKLY 차례에서 빠진다. */
-export const DAILY = ["massage", "right-to-know"];
+export const DAILY = [];
 
 /** 한국 날짜(YYYY-MM-DD). */
 export function kstDate(now = new Date()) {
